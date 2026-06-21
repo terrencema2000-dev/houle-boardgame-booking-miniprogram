@@ -1,0 +1,159 @@
+<view class="page">
+  <view class="container">
+
+    <view class="hero-section">
+      <image class="hero-bg" src="{{mainBannerUrl || mainBannerFileID}}" mode="aspectFill" />
+      <view class="hero-mask"></view>
+      <view class="hero-content">
+        <view class="hero-kicker">Board Game Night</view>
+        <view class="hero-title">{{activityTitle}}</view>
+        <view class="hero-subtitle">周五晚上，一起留一桌轻松局</view>
+        <view class="hero-info">
+          <view class="hero-info-item">
+            <view class="hero-info-label">日期</view>
+            <view class="hero-info-value">{{activityDate}}</view>
+          </view>
+          <view class="hero-info-item">
+            <view class="hero-info-label">时间</view>
+            <view class="hero-info-value">{{activityTime}}</view>
+          </view>
+          <view class="hero-info-item">
+            <view class="hero-info-label">地点</view>
+            <view class="hero-info-value">{{activityPlace}}</view>
+          </view>
+          <view class="hero-info-item">
+            <view class="hero-info-label">已预约</view>
+            <view class="hero-info-value">{{bookings.length}} 人</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+<view class="info-card">
+  <view class="board-header">
+    <view class="board-title">活动看板</view>
+    <view class="mode-pill">{{isAdmin ? "管理员模式" : "普通模式"}}</view>
+  </view>
+
+  <swiper class="banner-swiper" indicator-dots="true" indicator-color="rgba(255,255,255,0.78)" indicator-active-color="#31b86b" autoplay="true" interval="4200" duration="500" circular="true">
+    <swiper-item wx:for="{{bannerImageUrls}}" wx:key="*this">
+      <image class="swiper-image" src="{{item}}" mode="aspectFill" />
+    </swiper-item>
+  </swiper>
+
+  <button class="share-btn" open-type="share">
+    分享给舍友
+  </button>
+  <view class="action-grid">
+    <button class="quick-btn" bindtap="goGamesPage">游戏介绍</button>
+    <button class="quick-btn" bindtap="goRulesPage">预约规则</button>
+    <button class="quick-btn" bindtap="goSeatsPage">查看桌位情况</button>
+    <button class="quick-btn" bindtap="loadBookings">刷新预约数据</button>
+  </view>
+
+  <button wx:if="{{!isAdmin}}" class="admin-link-btn" bindtap="enterAdminMode">
+    管理员入口 →
+  </button>
+
+  <button wx:else class="admin-link-btn" bindtap="exitAdminMode">
+    退出管理员模式 →
+  </button>
+</view>
+
+    <view id="booking-section" class="section booking-section">
+      <view class="form-card">
+        <view class="form-title">我要预约</view>
+        <view class="form-subtitle">填写信息后选择想玩的桌游和桌位</view>
+
+        <view class="form-item">
+          <view class="form-label">姓名</view>
+          <input class="input" placeholder="请输入姓名" value="{{name}}" bindinput="onNameInput" />
+        </view>
+
+        <view class="form-item">
+          <view class="form-label">房号</view>
+          <input class="input" placeholder="请输入房号" value="{{room}}" bindinput="onRoomInput" />
+        </view>
+
+        <view class="form-item">
+          <view class="form-label">意向桌游</view>
+          <view class="picker-field" bindtap="openGamePicker">
+            <view class="picker-text">{{selectedGame || "请选择"}}</view>
+            <view class="picker-arrow">›</view>
+          </view>
+        </view>
+
+        <view class="form-item">
+          <view class="form-label">参加可能性</view>
+          <view class="picker-field" bindtap="openProbabilityPicker">
+            <view class="picker-text">{{selectedProbability || "请选择"}}</view>
+            <view class="picker-arrow">›</view>
+          </view>
+        </view>
+
+        <view class="form-item">
+          <view class="form-label">选择桌位</view>
+          <view class="picker-field" bindtap="openTablePicker">
+            <view class="picker-text">{{selectedTable || "请选择"}}</view>
+            <view class="picker-arrow">›</view>
+          </view>
+        </view>
+
+        <button class="submit-btn" bindtap="submitBooking">我要报名</button>
+        <view wx:if="{{submitStatus}}" class="submit-status">
+          {{submitStatus}}
+        </view>
+        <button class="my-cancel-btn" bindtap="cancelMyBooking">
+          取消我的预约
+        </button>
+      </view>
+    </view>
+
+    <view class="section" wx:if="{{bookings.length > 0}}">
+  <view class="section-title">当前预约名单</view>
+
+  <button wx:if="{{isAdmin}}" class="copy-btn" bindtap="copyBookingList">
+    复制预约名单
+  </button>
+
+  <button wx:if="{{isAdmin}}" class="clear-btn" bindtap="clearAllBookings">
+    清空测试数据
+  </button>
+
+<view class="booking-card" wx:for="{{bookings}}" wx:key="id">
+  <view class="booking-name">
+    {{item.name}}{{isAdmin ? "（" + item.room + "）" : ""}}
+  </view>
+
+  <view class="booking-meta">
+    {{item.table}}｜{{item.game}}｜{{item.probability}}
+  </view>
+
+  <button wx:if="{{isAdmin}}" class="cancel-btn" data-id="{{item.id}}" bindtap="cancelBooking">
+    取消报名
+  </button>
+</view>
+    </view>
+
+  </view>
+
+  <view wx:if="{{selectorVisible}}" class="selector-mask" bindtap="closeSelector">
+    <view class="selector-panel" catchtap="noop">
+      <view class="selector-header">
+        <view class="selector-title">{{selectorTitle}}</view>
+        <view class="selector-close" bindtap="closeSelector">关闭</view>
+      </view>
+      <scroll-view class="selector-list" scroll-y="true">
+        <view
+          class="selector-option"
+          wx:for="{{selectorOptions}}"
+          wx:key="*this"
+          data-index="{{index}}"
+          bindtap="selectOption"
+        >
+          {{item}}
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

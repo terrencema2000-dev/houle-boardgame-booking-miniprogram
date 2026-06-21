@@ -1,0 +1,21 @@
+<scroll-view class="page" scroll-y="true">
+  <view class="container">
+    <view class="hero-card">
+      <view class="hero-kicker">Booking Rules</view>
+      <view class="title">预约规则</view>
+      <view class="subtitle">简单约局，轻松参加，也方便大家互相安排。</view>
+    </view>
+
+    <view class="rule-card" wx:for="{{ruleSections}}" wx:key="title">
+      <view class="rule-header">
+        <text class="rule-icon">{{item.icon}}</text>
+        <text class="rule-title">{{item.title}}</text>
+      </view>
+      <view class="rule-list">
+        <view class="rule-item" wx:for="{{item.items}}" wx:key="*this">
+          {{index + 1}}. {{item}}
+        </view>
+      </view>
+    </view>
+  </view>
+</scroll-view>

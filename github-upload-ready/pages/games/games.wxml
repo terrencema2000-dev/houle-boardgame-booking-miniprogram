@@ -1,0 +1,53 @@
+<scroll-view class="page" scroll-y="true">
+  <view class="container">
+    <view class="hero-card">
+      <view class="hero-kicker">Game Guide</view>
+      <view class="title">游戏介绍</view>
+      <view class="subtitle">先看看想玩什么，再回首页选择桌位。</view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">大桌游戏</view>
+      <view class="game-card" wx:for="{{largeGames}}" wx:key="name">
+        <view class="game-cover {{item.theme}}">
+          <image wx:if="{{item.imageUrl}}" class="game-cover-image" src="{{item.imageUrl}}" mode="aspectFill" />
+          <view wx:else class="game-cover-placeholder">
+            <view class="game-cover-emoji">{{item.emoji}}</view>
+            <view class="game-cover-text">图片准备中</view>
+          </view>
+        </view>
+        <view class="game-header">
+          <view class="game-name">{{item.name}}</view>
+          <view class="game-tag">大桌</view>
+        </view>
+        <view class="meta-row">
+          <text>{{item.players}}</text>
+          <text>{{item.type}}</text>
+        </view>
+        <view class="game-desc">{{item.desc}}</view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">小桌游戏</view>
+      <view class="game-card" wx:for="{{smallGames}}" wx:key="name">
+        <view class="game-cover {{item.theme}}">
+          <image wx:if="{{item.imageUrl}}" class="game-cover-image" src="{{item.imageUrl}}" mode="aspectFill" />
+          <view wx:else class="game-cover-placeholder">
+            <view class="game-cover-emoji">{{item.emoji}}</view>
+            <view class="game-cover-text">图片准备中</view>
+          </view>
+        </view>
+        <view class="game-header">
+          <view class="game-name">{{item.name}}</view>
+          <view class="game-tag small">小桌</view>
+        </view>
+        <view class="meta-row">
+          <text>{{item.players}}</text>
+          <text>{{item.type}}</text>
+        </view>
+        <view class="game-desc">{{item.desc}}</view>
+      </view>
+    </view>
+  </view>
+</scroll-view>

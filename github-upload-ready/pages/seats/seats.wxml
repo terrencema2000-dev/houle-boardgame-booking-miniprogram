@@ -1,0 +1,60 @@
+<view class="page">
+  <view class="container">
+    <view class="seat-hero">
+      <view class="seat-kicker">Seat Map</view>
+      <view class="seat-title">桌位情况</view>
+      <view class="seat-subtitle">{{activityDate}} · {{activityTime}} · {{activityPlace}}</view>
+      <view class="seat-count">当前预约 {{bookingCount}} 人</view>
+    </view>
+
+    <view class="table-card" wx:for="{{tables}}" wx:key="name">
+      <view class="table-header">
+        <view>
+          <text class="table-name">{{item.name}}</text>
+        </view>
+        <view class="table-count">{{item.current}} / {{item.capacity}}</view>
+      </view>
+
+      <view class="table-body">
+        <view class="table-left">
+          <view class="table-map {{item.name === '大会议桌' ? 'large-table-map' : 'small-table-map'}}">
+            <view class="table-shape {{item.name === '大会议桌' ? 'large-table-shape' : 'small-table-shape'}}"></view>
+            <view
+              class="seat-point {{seat.occupied ? 'seat-occupied' : ''}} {{seat.positionClass}}"
+              wx:for="{{item.seatDots}}"
+              wx:for-item="seat"
+              wx:key="index"
+            ></view>
+          </view>
+
+          <view class="table-desc">{{item.desc}}</view>
+
+          <view wx:if="{{item.shortGames.length > 0}}" class="game-list table-game-list">
+            <view class="game-chip" wx:for="{{item.shortGames}}" wx:key="*this">
+              {{item}}
+            </view>
+          </view>
+
+          <view wx:else class="empty-text table-empty">
+            暂无预约
+          </view>
+        </view>
+
+        <view class="table-right">
+          <view class="member-title">预约名单</view>
+          <view wx:if="{{item.shortMembers.length > 0}}" class="member-list compact-member-list">
+            <view class="member-row" wx:for="{{item.shortMembers}}" wx:key="id">
+              <text class="member-name">{{item.name}}</text>
+              <text class="member-separator"> · </text>
+              <text class="member-game">{{item.game}}</text>
+            </view>
+          </view>
+
+          <view wx:else class="empty-text member-empty">
+            暂无预约
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

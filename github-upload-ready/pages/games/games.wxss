@@ -1,0 +1,171 @@
+.page{
+  min-height:100vh;
+  background:#0E1728;
+}
+
+.container{
+  padding:32rpx;
+  padding-top:40rpx;
+  padding-bottom:88rpx;
+}
+
+.hero-card{
+  background:linear-gradient(135deg,#13213A,#263a60);
+  border-radius:28rpx;
+  padding:40rpx 32rpx;
+  margin-top:28rpx;
+  border:1rpx solid rgba(232,213,168,0.28);
+  box-shadow:none;
+}
+
+.hero-kicker{
+  display:inline-block;
+  padding:8rpx 18rpx;
+  border-radius:999rpx;
+  background:rgba(255,255,255,0.72);
+  color:#8a5a22;
+  font-size:24rpx;
+  font-weight:bold;
+}
+
+.title{
+  font-size:46rpx;
+  font-weight:bold;
+  color:#FFF8EA;
+  margin-top:22rpx;
+}
+
+.subtitle{
+  font-size:28rpx;
+  color:#E8D5A8;
+  margin-top:14rpx;
+  line-height:40rpx;
+}
+
+.section{
+  margin-top:42rpx;
+}
+
+.section-title{
+  font-size:34rpx;
+  font-weight:bold;
+  color:#FFF8EA;
+  margin-bottom:18rpx;
+}
+
+.game-card{
+  background:#FFF8EA;
+  border-radius:24rpx;
+  padding:24rpx;
+  margin-bottom:20rpx;
+  border:1rpx solid #E8D5A8;
+  box-shadow:none;
+}
+
+.game-cover{
+  height:180rpx;
+  border-radius:20rpx;
+  margin-bottom:20rpx;
+  overflow:hidden;
+}
+
+.game-cover-image{
+  display:block;
+  width:100%;
+  height:180rpx;
+}
+
+.game-cover-placeholder{
+  height:180rpx;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+
+.game-cover-emoji{
+  font-size:58rpx;
+  line-height:70rpx;
+}
+
+.game-cover-text{
+  margin-top:8rpx;
+  color:rgba(36,48,65,0.62);
+  font-size:22rpx;
+}
+
+.game-castle{
+  background:linear-gradient(135deg,#fff1d6,#ffd6a5);
+}
+
+.game-moon{
+  background:linear-gradient(135deg,#eef2ff,#dbeafe);
+}
+
+.game-sword{
+  background:linear-gradient(135deg,#fee2e2,#fed7aa);
+}
+
+.game-life{
+  background:linear-gradient(135deg,#e9f8ef,#d9f3e6);
+}
+
+.game-uno{
+  background:linear-gradient(135deg,#fef3c7,#fde68a);
+}
+
+.game-mahjong{
+  background:linear-gradient(135deg,#ecfdf5,#bbf7d0);
+}
+
+.game-spade{
+  background:linear-gradient(135deg,#f3f4f6,#d1d5db);
+}
+
+.game-question{
+  background:linear-gradient(135deg,#eaf6ff,#dbeafe);
+}
+
+.game-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.game-name{
+  color:#243041;
+  font-size:32rpx;
+  font-weight:bold;
+}
+
+.game-tag{
+  padding:6rpx 14rpx;
+  border-radius:999rpx;
+  background:#F8E8B8;
+  color:#946313;
+  font-size:22rpx;
+  font-weight:bold;
+}
+
+.game-tag.small{
+  background:#E8F3FF;
+  color:#2f6f9f;
+}
+
+.meta-row{
+  margin-top:14rpx;
+  color:#3E9A58;
+  font-size:24rpx;
+  font-weight:bold;
+}
+
+.meta-row text{
+  margin-right:20rpx;
+}
+
+.game-desc{
+  margin-top:12rpx;
+  color:#5f6672;
+  font-size:26rpx;
+  line-height:40rpx;
+}
