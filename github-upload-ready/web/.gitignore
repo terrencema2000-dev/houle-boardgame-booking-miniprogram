@@ -1,0 +1,6 @@
+.next
+node_modules
+.tools
+dist
+.env.local
+.DS_Store
