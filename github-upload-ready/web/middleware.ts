@@ -8,24 +8,34 @@ export async function middleware(request: NextRequest) {
       headers: request.headers
     }
   });
-  if (!hasSupabaseEnv()) {
+
+  try {
+    if (!hasSupabaseEnv()) {
+      return response;
+    }
+  } catch (error) {
+    console.error("Supabase middleware env check failed", error);
     return response;
   }
 
-  const { url, anonKey } = getSupabaseEnv();
+  try {
+    const { url, anonKey } = getSupabaseEnv();
 
-  const supabase = createServerClient(url, anonKey, {
-    cookies: {
-      getAll() {
-        return request.cookies.getAll();
-      },
-      setAll(cookiesToSet: Array<{ name: string; value: string; options: CookieOptions }>) {
-        cookiesToSet.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
+    const supabase = createServerClient(url, anonKey, {
+      cookies: {
+        getAll() {
+          return request.cookies.getAll();
+        },
+        setAll(cookiesToSet: Array<{ name: string; value: string; options: CookieOptions }>) {
+          cookiesToSet.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
+        }
       }
-    }
-  });
+    });
 
-  await supabase.auth.getUser();
+    await supabase.auth.getUser();
+  } catch (error) {
+    console.error("Supabase middleware session refresh failed", error);
+  }
 
   return response;
 }
